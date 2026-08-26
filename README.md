@@ -6,21 +6,21 @@ A demo Laravel NativePHP mobile application showcasing the [`sonalidudhia/native
 
 - **BLE device scanning** — start/stop scanning for nearby Bluetooth Low Energy devices
 - **Real-time RSSI tracking** — signal strength updated live every 3 seconds via Livewire polling
-- **Proximity detection** — classifies devices as *Very Close*, *Nearby*, or *Far* based on RSSI signal strength
+- **Proximity detection** — classifies devices as _Very Close_, _Nearby_, or _Far_ based on RSSI signal strength
 - **Nearest device highlight** — always surfaces the closest detected device at the top
 - **Event log** — timestamped activity feed for all BLE lifecycle events
 - **`DeviceDiscovered` & `DeviceConnected` events** — handled in a Livewire component via the `#[OnNative]` attribute
 
 ## Tech Stack
 
-| Package | Version |
-|---|---|
-| PHP | 8.4 |
-| Laravel | 12 |
-| Livewire | 4 |
-| NativePHP Mobile | 3.x |
-| sonalidudhia/nativephp-ble-tracking | ^1.0 |
-| Tailwind CSS | 4 |
+| Package                             | Version |
+| ----------------------------------- | ------- |
+| PHP                                 | 8.4     |
+| Laravel                             | 12      |
+| Livewire                            | 4       |
+| NativePHP Mobile                    | 3.x     |
+| sonalidudhia/nativephp-ble-tracking | ^1.0    |
+| Tailwind CSS                        | 4       |
 
 ## Setup
 
@@ -98,11 +98,11 @@ public function handleDeviceConnected(
 
 **Proximity classification** is based on RSSI signal strength:
 
-| RSSI | Proximity |
-|---|---|
+| RSSI       | Proximity  |
+| ---------- | ---------- |
 | >= -60 dBm | Very Close |
-| >= -75 dBm | Nearby |
-| < -75 dBm | Far |
+| >= -75 dBm | Nearby     |
+| < -75 dBm  | Far        |
 
 ## Project Structure
 

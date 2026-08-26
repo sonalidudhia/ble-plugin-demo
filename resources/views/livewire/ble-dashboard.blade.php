@@ -7,7 +7,7 @@
                 <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
                     <span class="text-3xl">📡</span>
                 </div>
-                <div>
+                <div class="flex-1">
                     <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
                         BLE Scanner
                     </h1>
@@ -15,7 +15,14 @@
                         Real-time Bluetooth Low Energy device discovery
                     </p>
                 </div>
+
             </div>
+
+            <a href="{{ route('camera.test') }}" wire:navigate
+               class="mb-4 w-full flex items-center justify-center gap-2 px-4 py-4 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-lg font-semibold shadow-lg active:scale-95 transition">
+                <span class="text-2xl">📸</span>
+                <span>Open Camera Test</span>
+            </a>
 
             <!-- Features Grid -->
             <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-xs">

@@ -5,9 +5,9 @@ namespace App\Http\Livewire;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Native\Mobile\Attributes\OnNative;
-use NativePHP\BLETracking\Events\DeviceConnected;
-use NativePHP\BLETracking\Events\DeviceDiscovered;
-use NativePHP\BLETracking\Facades\BLETracking;
+use NativePHP\BLE\Events\DeviceConnected;
+use NativePHP\BLE\Events\DeviceDiscovered;
+use NativePHP\BLE\Facades\BLE;
 
 #[Layout('layouts.app')]
 class BleDashboard extends Component
@@ -30,17 +30,14 @@ class BleDashboard extends Component
         $this->hasStarted = true;
 
         try {
-            $result = BLETracking::startScanning();
-
-            if ($result['success'] ?? false) {
+            if (BLE::startScanning()) {
                 $this->isScanning = true;
                 $this->discoveredDevices = [];
                 $this->addLog('📡 Scanning for BLE devices...', 'info');
             } else {
-                $error = $result['error'] ?? 'Unknown error';
-                $this->addLog('❌ Scan start failed: '.$error, 'error');
+                $this->addLog('❌ Scan start failed — check Bluetooth is on and permissions are granted', 'error');
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->addLog('❌ Scanning failed: '.$e->getMessage(), 'error');
         }
     }
@@ -48,22 +45,26 @@ class BleDashboard extends Component
     public function stopScanning(): void
     {
         try {
-            BLETracking::stopScanning();
+            BLE::stopScanning();
             $this->isScanning = false;
             $this->addLog('⏹️ Stopped scanning', 'info');
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->addLog('❌ Error: '.$e->getMessage(), 'error');
         }
     }
 
     #[OnNative(DeviceDiscovered::class)]
     public function handleDeviceDiscovered(
-        string $deviceId = 'unknown',
-        string $deviceName = '',
-        int $rssi = 0,
-        string $timestamp = ''
+        string $id = 'unknown',
+        ?string $name = null,
+        ?int $rssi = null,
+        array $services = [],
+        ?int $manufacturerId = null,
+        int $timestamp = 0
     ): void {
-        $deviceName = $deviceName ?: 'Device '.substr($deviceId, 0, 6);
+        $deviceId = $id;
+        $rssi ??= 0;
+        $deviceName = $name ?: 'Device '.substr($deviceId, 0, 6);
 
         if (isset($this->discoveredDevices[$deviceId])) {
             $this->discoveredDevices[$deviceId]['rssi'] = $rssi;
@@ -88,11 +89,12 @@ class BleDashboard extends Component
 
     #[OnNative(DeviceConnected::class)]
     public function handleDeviceConnected(
-        string $deviceId = 'unknown',
-        string $deviceName = '',
-        string $timestamp = ''
+        string $id = 'unknown',
+        ?string $name = null,
+        int $timestamp = 0
     ): void {
-        $deviceName = $deviceName ?: 'Device '.substr($deviceId, 0, 6);
+        $deviceId = $id;
+        $deviceName = $name ?: 'Device '.substr($deviceId, 0, 6);
 
         if (isset($this->discoveredDevices[$deviceId])) {
             $this->discoveredDevices[$deviceId]['connected'] = true;

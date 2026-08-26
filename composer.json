@@ -8,6 +8,16 @@
         "framework"
     ],
     "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../ble-tracking-plugin"
+        },
+        {
+            "type": "path",
+            "url": "../mobile-camera"
+        }
+    ],
     "require": {
         "php": "^8.2",
         "laravel/framework": "^12.0",
@@ -15,7 +25,8 @@
         "livewire/blaze": "^1.0",
         "livewire/livewire": "^4.2",
         "nativephp/mobile": "^3.1",
-        "sonalidudhia/nativephp-ble-tracking": "^1.0"
+        "nativephp/mobile-ble": "*@dev",
+        "nativephp/mobile-camera": "*@dev"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
